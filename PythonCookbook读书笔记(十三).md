@@ -128,7 +128,7 @@ print('Passwd:', passwd)
 ```
 
 ### 获取终端的大小
-使用os.get terminal size() 函数
+使用`os.get_terminal_size()` 函数
 ```python
 import os
 sz = os.get_terminal_size()
@@ -217,7 +217,7 @@ shutil.copytree(src, dst, symlinks=True)
 ```
 
 ### 创建和解压归档文件
-shutil 模块拥有两个函数—— make archive() 和unpack archive() 可派上用场。
+shutil 模块拥有两个函数—— `make_archive()` 和`unpack_archive()` 可派上用场。
 ```python
 import shutil
 shutil.unpack_archive('Python-3.3.0.tgz')

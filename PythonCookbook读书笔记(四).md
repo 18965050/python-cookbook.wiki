@@ -95,7 +95,7 @@ with open('/etc/passwd') as f:
 		print(line, end='')
 ```
 
-### 代遍历一个集合中元素的所有可能的排列或组合
+### 迭代遍历一个集合中元素的所有可能的排列或组合
 使用itertools.permutations()获取所有排列
 ```python
 items = ['a', 'b', 'c']

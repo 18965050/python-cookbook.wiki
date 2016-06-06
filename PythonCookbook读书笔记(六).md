@@ -80,6 +80,7 @@ for item in doc.iterfind('channel/item'):
 xml.etree.ElementTree.parse() 函数解析整个XML文档并将其转换成一个文档对象。 然后，你就能使用 find() 、iterfind() 和findtext() 等方法来搜索特定的XML元素了。这些函数的参数就是某个指定的标签名，例如 channel/item 或 title 。每次指定某个标签时，你需要遍历整个文档结构。每次搜索操作会从一个起始元素开始进行。 同样，每次操作所指定的标签名也是起始元素的相对路径。 例如，执行doc.iterfind('channel/item') 来搜索所有在 channel 元素下面的 item 元素。 doc 代表文档的最顶层(也就是第一级的 rss 元素)。 然后接下来的调用 item.findtext() 会从已找到的 item 元素位置开始搜索。ElementTree 模块中的每个元素有一些重要的属性和方法，在解析的时候非常有用。 tag属性包含了标签的名字， text 属性包含了内部的文本，而 get() 方法能获取属性值。
 
 ### 你想使用尽可能少的内存从一个超大的XML文档中提取数据
+任何时候只要你遇到增量式的数据处理时，第一时间就应该想到迭代器和生成器
 
 ### 将dict转换为XML
 ```python
@@ -97,7 +98,7 @@ def dict_to_xml(tag, d):
 	return elem
 ```
 
-### 你想读取一个XML文档，对它最一些修改，然后将结果写回XML文档
+### 你想读取一个XML文档，对它做一些修改，然后将结果写回XML文档
 使用 xml.etree.ElementTree 模块可以很容易的处理这些任务
 ```python
 from xml.etree.ElementTree import parse, Element

@@ -28,7 +28,7 @@ print(p)	# (3, 4) 是 __str__() output
 ```
 
 ### 如何通过 format() 函数和字符串方法使得一个对象能支持自定义的格式化
-为了自定义字符串的格式化，我们需要在类上面定义 __format__() 方法
+为了自定义字符串的格式化，我们需要在类上面定义 `__format__()` 方法
 ```python
 _formats = {
     'ymd' : '{d.year}-{d.month}-{d.day}',
@@ -701,7 +701,7 @@ print('Should be NewDate instance:', NewDate)
 ```
 
 ### 创建不调用init方法的实例
-以通过 __new__() 方法创建一个未初始化的实例。
+以通过 `__new__()` 方法创建一个未初始化的实例。
 ```python
 class Date:
     def __init__(self, year, month, day):

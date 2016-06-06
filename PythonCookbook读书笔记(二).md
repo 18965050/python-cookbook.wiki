@@ -89,7 +89,7 @@ re模块在正则匹配方法中提供了flags标志, 可设置为re.IGNORECASE,
 使用string.format()方法, 也可以使用%
 ```python
 s = '{name} has {n} messages.'
-s.format(name='Guido', n=37
+s.format(name='Guido', n=37)
 
 print('%(name)s has %(n)d messages.' % {"name":"hello","n":1})		#注意: 变量名称后面要添加s(字符串), d(数字)等
 ```

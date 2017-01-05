@@ -93,7 +93,7 @@ random.seed(b'bytedata') # Seed based on byte data
 使用datetime模块
 
 ### 字符串转换为日期
-使用datetime.strptim()方法
+使用datetime.strptime()方法
 ```python
 from datetime import datetime
 text = '2012-09-20'

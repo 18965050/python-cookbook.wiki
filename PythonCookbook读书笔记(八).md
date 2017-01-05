@@ -56,7 +56,7 @@ format(d, 'mdy')					# '12/21/2012'
 ```
 
 ### 让对象支持上下文管理协议(with语句)
-为了让一个对象兼容 with 语句，你需要实现 __enter__() 和 __exit__() 方法。
+为了让一个对象兼容 with 语句，你需要实现 `__enter__()` 和 `__exit__()` 方法。
 ```python
 from socket import socket, AF_INET, SOCK_STREAM
 

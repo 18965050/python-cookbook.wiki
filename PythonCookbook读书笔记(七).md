@@ -102,7 +102,7 @@ spam(1, None) # b = None
 
 	spam(1)  	# 1 42
 	x = 23 # Has no effect
-	spam(1)		# 1 4
+	spam(1)		# 1 42
 	```
 
 - 默认参数的值应该是不可变的对象，比如None、True、False、数字或字符串. 千万不要写如下代码:

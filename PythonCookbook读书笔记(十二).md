@@ -26,56 +26,44 @@ Python当然也逃不开，为了利用多核，Python开始支持多线程。 �
 下面我们就对比下Python在多线程和单线程下得效率对比。测试方法很简单，一个循环1亿次的计数器函数。一个通过单线程执行两次，一个多线程执行。最后比较执行总时间。测试环境为双核的Mac pro。注：为了减少线程库本身性能损耗对测试结果带来的影响，这里单线程的代码同样使用了线程。只是顺序的执行两次，模拟单线程。
 
 ```python
-#! /usr/bin/python
 from threading import Thread
 import time
-def my_counter():
-  i = 0
-  for _ in range(100000000):
-    i = i + 1
-  return True
+
+def counter():
+    i = 0 
+    for _ in xrange(50000000):
+        i += 1
+    return True
+
 def main():
-  thread_array = {}
-  start_time = time.time()
-  for tid in range(2):
-    t = Thread(target=my_counter)
-    t.start()
-    thread_array[tid] = t
-  for i in range(2):
-    thread_array[i].join()
-  end_time = time.time()
-  print("Total time: {}".format(end_time - start_time))
+    start_time = time.time()
+    for tid in range(2):
+        t = Thread(target=counter)
+        t.start()
+        t.join()
+    end_time = time.time()
+    print "total time of single is: {}".format(end_time - start_time)
+
+def multi_main():
+    thread_all = []
+    start_time = time.time()
+    for tid in range(2):
+        t = Thread(target=counter)
+        t.start()
+        thread_all.append(t)
+    for i in range(2):
+        thread_all[i].join()
+    end_time = time.time()
+    print "total time of multi is: {}".format(end_time -start_time)
+
 if __name__ == '__main__':
-  main()
+    main()
+    multi_main()
+
+# 执行结果
+total time of single is: 5.31435489655
+total time of multi is: 6.71621012688
 ```
-
-
-同时执行的两个并发线程(multi_thread.py)
-
-```python
-#! /usr/bin/python
-from threading import Thread
-import time
-def my_counter():
-  i = 0
-  for _ in range(100000000):
-    i = i + 1
-  return True
-def main():
-  thread_array = {}
-  start_time = time.time()
-  for tid in range(2):
-    t = Thread(target=my_counter)
-    t.start()
-    thread_array[tid] = t
-  for i in range(2):
-    thread_array[i].join()
-  end_time = time.time()
-  print("Total time: {}".format(end_time - start_time))
-if __name__ == '__main__':
-  main()
-```
-
 
 结果发现, python在多线程的情况下居然比单线程整整慢了45%. 原因也很简单, 各个线程调度之间是存在上下文切换的, 这个需要耗时. 
 

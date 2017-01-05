@@ -45,6 +45,7 @@ print(heapq.nsmallest(3, nums)) # Prints [-4, 1, 2]
 heapq模块的nlargest/nsmallest方法工作原理为: 现将集合转变为排序heap, 再通过分片操作(:)进行截取
 
 ### 实现一个优先级队列
+利用heapq来实现
 
 ### 怎样实现一个键对应多个值的字典(也叫 multidict)
 使用collections.defaultdict

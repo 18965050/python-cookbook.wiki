@@ -14,7 +14,7 @@ def manual_iter():
 ```
 
 ### 如何将一个对象转换为可迭代对象
-只需要定义一个 __iter__() 方法，将迭代操作代理到容器内部的对象上去
+只需要定义一个 `__iter__()` 方法，将迭代操作代理到容器内部的对象上去
 ```python
 class Node:
     def __init__(self, value):
@@ -41,7 +41,7 @@ if __name__ == '__main__':
         print(ch)
     # Outputs: Node(1), Node(2)
 ```
-Python的迭代器协议需要 __iter__() 方法返回一个实现了 __next__() 方法的迭代器对象
+Python的迭代器协议需要 `__iter__()` 方法返回一个实现了 `__next__()` 方法的迭代器对象
 
 
 ### 实现一个自定义迭代模式
@@ -65,7 +65,7 @@ for x in reversed(a):
 	print(x)
 ```
 
-反向迭代仅仅当对象的大小可预先确定或者对象实现了 __reversed__() 的特殊方法时才能生效。 如果两者都不符合，那你必须先将对象转换为一个列表才行
+反向迭代仅仅当对象的大小可预先确定或者对象实现了 `__reversed__()` 的特殊方法时才能生效。 如果两者都不符合，那你必须先将对象转换为一个列表才行
 ```python
 f = open('somefile')
 for line in reversed(list(f)):
@@ -213,6 +213,13 @@ for x in chain(a, b):
 x
 y
 z
+```
+也可以直接使用`+`
+```python
+a = [1, 2, 3, 4]
+b = ['x', 'y', 'z']
+for x in a+b:
+	print(x)
 ```
 
 ### 展开嵌套的序列

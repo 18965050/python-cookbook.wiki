@@ -145,7 +145,7 @@ import binascii
 h = binascii.b2a_hex(s)
 
 # Decode back to bytes
-binascii.a2b_hex(h
+binascii.a2b_hex(h)
 ```
 
 ### 编码解码Base64数据

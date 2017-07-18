@@ -68,7 +68,7 @@ d = {}
 for key, value in pairs:
 	if key not in d:
 		d[key] = []
-d[key].append(value)
+	d[key].append(value)
 ```
 
 ### 如何创建一个保持元素插入顺序的dict

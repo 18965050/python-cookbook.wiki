@@ -10,7 +10,7 @@ with fileinput.input() as f_input:
 		print(line, end='')
 
 # 调用
-$ ls j ./filein.py # Prints a directory listing to stdout.
+$ ls | ./filein.py # Prints a directory listing to stdout.
 $ ./filein.py /etc/passwd # Reads /etc/passwd to stdout.
 $ ./filein.py < /etc/passwd # Reads /etc/passwd to stdout.
 ```
@@ -167,7 +167,7 @@ out_bytes = subprocess.check_output(['cmd','arg1','arg2'], timeout=5)
 
 通常来讲，命令的执行不需要使用到底层shell 环境（比如sh、bash）。一个字符串列表会被传递给一个低级系统命令，比如os.execve() 。如果你想让命令被一个shell 执行，传递一个字符串参数，并设置参数shell=True . 有时候你想要Python 去执行一个复杂的shell 命令的时候这个就很有用了，比如管道流、I/O 重定向和其他特性
 ```python
-out_bytes = subprocess.check_output('grep python j wc > out', shell=True)
+out_bytes = subprocess.check_output('grep python | wc > out', shell=True)
 ```
 
 使用check output() 函数是执行外部命令并获取其返回值的最简单方式。但是，如果你需要对子进程做更复杂的交互，比如给它发送输入，你得采用另外一种方法。这时候可直接使用subprocess.Popen 类
